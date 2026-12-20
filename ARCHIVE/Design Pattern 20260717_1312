@@ -1,0 +1,55 @@
+YSL Design Pattern 20260717_1312
+
+Objects Own Their Semantics
+
+Objects own:
+  properties
+  requirements
+  behaviors
+
+Example:
+
+  Valve
+    state = Closed
+    fault = false
+    default = Closed
+
+Equivalent property references:
+
+  Valve.state = Closed
+  Valve.fault = false
+  Valve.default = Closed
+
+
+Centralized Memory Allocation
+
+Memory allocation is centralized per storage unit.
+
+Each allocation defines:
+  object
+  address
+  size
+  alignment, when required
+
+Allocations connect to their semantic objects through graph edges.
+
+Example:
+
+  SRAMAllocation
+    PlantNodeState
+      address = 0x00
+      size = 2 bytes
+
+    BaseAuthorizationState
+      address = 0x02
+      size = 1 byte
+
+  SRAMAllocation.PlantNodeState
+    -> PlantNode
+      relation = storesRuntimeState
+
+  SRAMAllocation.BaseAuthorizationState
+    -> BaseAuthorization
+      relation = storesRuntimeState
+
+Storage-unit maps may be projected into larger system memory maps by traversing graph edges.
